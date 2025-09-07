@@ -31,6 +31,7 @@ router.route('/').post(authenticate, async (req, res) => {
     res.json({bookings:bookings});
 }).delete(authenticate,async(req,res)=>{
     await Booking.findOneAndDelete({userId:res.user.userId})
+    res.json({message:"deleted"});
 })
 
 export default router;
