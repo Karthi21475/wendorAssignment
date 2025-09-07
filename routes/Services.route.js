@@ -9,7 +9,6 @@ router.get("/", async (req, res) => {
 });
 router.get("/:id", async (req, res) => {
     const services = await Service.find({category:req.params.id});
-    console.log(services)
     res.json(services);
 });
 router.get("/book/:id", async (req, res) => {

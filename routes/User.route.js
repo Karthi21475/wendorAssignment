@@ -67,7 +67,6 @@ router.post('/login',async(req,res)=>{
             const passwordCheck=await bcrypt.compare(password,user.password);
             if(passwordCheck){
                 const token = createToken(res,user);
-                console.log(req.cookies.token)
                 res.json({message:'Login Success',jwt_token:token});
             }else{
                 res.status(400).json({message:"Incorrect Password"})
